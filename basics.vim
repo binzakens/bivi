@@ -19,7 +19,10 @@ set smartindent
 
 syntax enable
 
-set term=kitty
+" Use Vim's kitty settings only inside the kitty terminal
+if $TERM ==# 'xterm-kitty'
+    set term=kitty
+endif
 
 "" Enable hidden buffers
 set hidden
@@ -48,4 +51,13 @@ filetype on
 filetype plugin on
 " Load an indent type for the detected file type.
 filetype indent on
+
+" Cursor shape per mode in Windows Terminal / WSL
+if !empty($WSL_DISTRO_NAME)
+    let &t_SI = "\e[6 q"    " Insert: steady bar
+    let &t_SR = "\e[4 q"    " Replace: steady underline
+    let &t_EI = "\e[2 q"    " Normal: steady block
+    let &t_ti .= "\e[2 q"   " Block as soon as Vim starts
+    let &t_te .= "\e[0 q"   " Restore terminal default on exit
+endif
 
